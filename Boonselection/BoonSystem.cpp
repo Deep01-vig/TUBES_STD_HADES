@@ -1,7 +1,7 @@
 #include "BoonSystem.h"
 
 
-// IMPLEMENTASI BINARY SEARCH TREE (SKILL TREE DEWA)
+// BINARY SEARCH TREE (SKILL TREE DEWA)
 
 void createTree(adrSkill &root) {
     root = nullptr;
