@@ -104,7 +104,6 @@ int countUnlockedSkill(adrSkill root) {
 
     return hitung + countUnlockedSkill(root->left) + countUnlockedSkill(root->right);
 }
-//count
 
 // =====================
 // GENERATE GACHA OFFERS
@@ -150,3 +149,11 @@ void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
         offers.data[i] = kandidat[i]->info;
     }
 }
+
+// ==========================================
+// IMPLEMENTASI SLL INVENTORY
+// ==========================================
+
+// ==========================================
+// Print
+// ==========================================
