@@ -153,11 +153,6 @@ void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
 // ==========================================
 // IMPLEMENTASI SLL INVENTORY
 #include "BOONSYSTEM.H_INCLUDED"
-
-// ==========================================
-// IMPLEMENTASI ADT INVENTORY (FARHAN)
-// ==========================================
-
 void createInventory(ListInventory &L) {
     L.first = NULL;
 }
