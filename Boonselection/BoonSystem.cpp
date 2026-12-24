@@ -68,3 +68,47 @@ void collectLockedCandidates(adrSkill root, adrSkill parent,
         collectLockedCandidates(root->right, root, arr, count);
     }
 }
+
+
+// GENERATE GACHA OFFERS
+
+void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
+                         adrSkill rootZeus, adrSkill rootDionysus,
+                         OfferList &offers) {
+    adrSkill kandidat[30];
+    int jumlahKandidat = 0;
+
+    offers.jumlah = 0;
+
+    collectLockedCandidates(rootAthena, nullptr,
+                            kandidat, jumlahKandidat);
+    collectLockedCandidates(rootAres, nullptr,
+                            kandidat, jumlahKandidat);
+    collectLockedCandidates(rootZeus, nullptr,
+                            kandidat, jumlahKandidat);
+    collectLockedCandidates(rootDionysus, nullptr,
+                            kandidat, jumlahKandidat);
+
+    if (jumlahKandidat == 0) {
+        return;
+    }
+
+    // Fisher-Yates Shuffle
+    for (int i = jumlahKandidat - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+
+        adrSkill temp = kandidat[i];
+        kandidat[i] = kandidat[j];
+        kandidat[j] = temp;
+    }
+
+    if (jumlahKandidat < 3) {
+        offers.jumlah = jumlahKandidat;
+    } else {
+        offers.jumlah = 3;
+    }
+
+    for (int i = 0; i < offers.jumlah; i++) {
+        offers.data[i] = kandidat[i]->info;
+    }
+}
