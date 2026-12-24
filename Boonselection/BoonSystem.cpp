@@ -53,3 +53,18 @@ void resetTree(adrSkill &root) {
         root = nullptr;
     }
 }
+
+// HELPER LOGIKA PROGRESI TIER & GACHA
+
+void collectLockedCandidates(adrSkill root, adrSkill parent,
+                             adrSkill arr[], int &count) {
+    if (root != nullptr) {
+        if (!root->info.unlocked && (parent == nullptr || parent->info.unlocked)) {
+            arr[count] = root;
+            count++;
+        }
+
+        collectLockedCandidates(root->left, root, arr, count);
+        collectLockedCandidates(root->right, root, arr, count);
+    }
+}
