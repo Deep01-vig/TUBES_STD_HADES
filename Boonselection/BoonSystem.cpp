@@ -152,6 +152,96 @@ void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
 
 // ==========================================
 // IMPLEMENTASI SLL INVENTORY
+#include "BOONSYSTEM.H_INCLUDED"
+
+// ==========================================
+// IMPLEMENTASI ADT INVENTORY (FARHAN)
+// ==========================================
+
+void createInventory(ListInventory &L) {
+    L.first = NULL;
+}
+
+bool isEmptyInventory(ListInventory L) {
+    return (L.first == NULL);
+}
+
+adrInventory createElmInventory(infotypeSkill x) {
+    adrInventory p = new elmInventory;
+    p->info = x;
+    p->next = NULL;
+    return p;
+}
+
+void insertLastInventory(ListInventory &L, adrInventory p) {
+    if (p == NULL) return;
+
+    if (isEmptyInventory(L)) {
+        L.first = p;
+        p->next = NULL;
+    } else {
+        adrInventory q = L.first;
+        while (q->next != NULL) {
+            q = q->next;
+        }
+        q->next = p;
+        p->next = NULL;
+    }
+}
+
+adrInventory searchInventory(ListInventory L, int idSkill) {
+    adrInventory p = L.first;
+    while (p != NULL) {
+        if (p->info.idSkill == idSkill) {
+            return p;
+        }
+        p = p->next;
+    }
+    return NULL;
+}
+
+// Menghapus elemen berdasarkan nomor urut (1-based) sesuai parameter `int nomor` di header.
+// Mengembalikan 1 jika berhasil dihapus, 0 jika kosong atau nomor tidak valid.
+int deleteInventory(ListInventory &L, int nomor) {
+    if (isEmptyInventory(L) || nomor <= 0) {
+        return 0;
+    }
+
+    adrInventory prev = NULL;
+    adrInventory curr = L.first;
+    int idx = 1;
+
+    while (curr != NULL && idx < nomor) {
+        prev = curr;
+        curr = curr->next;
+        idx++;
+    }
+
+    if (curr == NULL) {
+        return 0;
+    }
+
+    if (prev == NULL) {
+        // Hapus elemen pertama
+        L.first = curr->next;
+    } else {
+        // Hapus elemen tengah atau terakhir
+        prev->next = curr->next;
+    }
+
+    delete curr;
+    return 1;
+}
+
+void clearInventory(ListInventory &L) {
+    adrInventory curr = L.first;
+    while (curr != NULL) {
+        adrInventory temp = curr;
+        curr = curr->next;
+        delete temp;
+    }
+    L.first = NULL;
+}
 // ==========================================
 
 // ==========================================
