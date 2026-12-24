@@ -69,10 +69,7 @@ void createInventory(ListInventory &L);
 bool isEmptyInventory(ListInventory L);
 adrInventory createElmInventory(infotypeSkill x);
 void insertLastInventory(ListInventory &L, adrInventory p);
-bool searchInventory(ListInventory L, int id);
 void printInventory(ListInventory L);
-
-// Function delete baru
 int deleteInventory(ListInventory &L, int nomor);
 
 void clearInventory(ListInventory &L);
