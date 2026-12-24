@@ -62,7 +62,6 @@ struct elmInventory {
 
 struct ListInventory {
     adrInventory first;
-    adrInventory last;
 };
 
 void createInventory(ListInventory &L);
