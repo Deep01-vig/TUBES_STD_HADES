@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1798090635 source:c:\users\deep\onedrive\documents\kuliah\semester 3\struktur data\boonselection\boonsystem.cpp
+	"BoonSystem.h"
+
+1798090612 c:\users\deep\onedrive\documents\kuliah\semester 3\struktur data\boonselection\boonsystem.h
+	<iostream>
+	<cstdlib>
+	<ctime>
+
+1798039729 source:c:\users\deep\onedrive\documents\kuliah\semester 3\struktur data\boonselection\main.cpp
+	<iostream>
+	"BoonSystem.h"
+
