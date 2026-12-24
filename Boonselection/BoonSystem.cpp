@@ -54,8 +54,29 @@ void resetTree(adrSkill &root) {
     }
 }
 
-// HELPER LOGIKA PROGRESI TIER & GACHA
+// ==========================================
+// SKILL TREE ATHENA (ID: 1 - 7, Root: 4)
+// ==========================================
 
+
+// ==========================================
+// MEMBANGUN SKILL TREE ARES (ID: 8 - 14, Root: 11)
+// ==========================================
+
+
+// ==========================================
+// MEMBANGUN SKILL TREE ZEUS (ID: 15 - 21, Root: 18)
+// ==========================================
+
+
+// ==========================================
+// MEMBANGUN SKILL TREE DIONYSUS (ID: 22 - 28, Root: 25)
+// ==========================================
+
+
+// ===================================
+// HELPER LOGIKA PROGRESI TIER & GACHA
+// ===================================
 void collectLockedCandidates(adrSkill root, adrSkill parent,
                              adrSkill arr[], int &count) {
     if (root != nullptr) {
@@ -69,8 +90,25 @@ void collectLockedCandidates(adrSkill root, adrSkill parent,
     }
 }
 
+int countUnlockedSkill(adrSkill root) {
+    if (root == nullptr) {
+        return 0;
+    }
 
+    int hitung;
+    if (root->info.unlocked) {
+        hitung = 1;
+    } else {
+        hitung = 0;
+    }
+
+    return hitung + countUnlockedSkill(root->left) + countUnlockedSkill(root->right);
+}
+//count
+
+// =====================
 // GENERATE GACHA OFFERS
+// =====================
 
 void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
                          adrSkill rootZeus, adrSkill rootDionysus,
