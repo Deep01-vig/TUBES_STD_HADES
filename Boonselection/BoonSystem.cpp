@@ -152,6 +152,8 @@ void generateGachaOffers(adrSkill rootAthena, adrSkill rootAres,
 
 // ==========================================
 // IMPLEMENTASI SLL INVENTORY
+// ==========================================
+
 void createInventory(ListInventory &L) {
     L.first = nullptr;
 }
@@ -236,7 +238,6 @@ int deleteInventory(ListInventory &L, int nomor) {
     delete p;
     return id;
 }
-// ==========================================
 
 // ==========================================
 // Print
