@@ -199,6 +199,17 @@ void printInventory(ListInventory L) {
         nomor++;
     }
 }
+
+void clearInventory(ListInventory &L) {
+    while (!isEmptyInventory(L)) {
+        adrInventory p = L.first;
+        L.first = L.first->next;
+        delete p;
+    }
+}
+
+
+
 int deleteInventory(ListInventory &L, int nomor) {
     adrInventory p = L.first;
     adrInventory prev = nullptr;
