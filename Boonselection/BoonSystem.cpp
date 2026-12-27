@@ -370,7 +370,7 @@ void printDaftarSkill(adrSkill root, int &nomor) {
 }
 
 // ==========================================
-// MENAMPILKAN DAFTAR BOON BERDASARKAN DEWA
+// Menghitung Total Skill
 // ==========================================
 int countTotalSkill(adrSkill root) {
     if (root == nullptr) {
