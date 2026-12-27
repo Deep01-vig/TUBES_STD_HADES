@@ -197,6 +197,18 @@ int countUnlockedSkill(adrSkill root) {
     return hitung + countUnlockedSkill(root->left) + countUnlockedSkill(root->right);
 }
 
+// ==========================================
+// Menghitung Total Skill
+// ==========================================
+int countTotalSkill(adrSkill root) {
+    if (root == nullptr) {
+        return 0;
+    }
+
+    return 1 + countTotalSkill(root->left)
+             + countTotalSkill(root->right);
+}
+
 // =====================
 // GENERATE GACHA OFFERS
 // =====================
@@ -329,18 +341,6 @@ int deleteInventory(ListInventory &L, int nomor) {
 
     delete p;
     return id;
-}
-
-// ==========================================
-// Menghitung Total Skill
-// ==========================================
-int countTotalSkill(adrSkill root) {
-    if (root == nullptr) {
-        return 0;
-    }
-
-    return 1 + countTotalSkill(root->left)
-             + countTotalSkill(root->right);
 }
 
 // ==========================================
