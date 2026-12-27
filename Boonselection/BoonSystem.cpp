@@ -332,6 +332,18 @@ int deleteInventory(ListInventory &L, int nomor) {
 }
 
 // ==========================================
+// Menghitung Total Skill
+// ==========================================
+int countTotalSkill(adrSkill root) {
+    if (root == nullptr) {
+        return 0;
+    }
+
+    return 1 + countTotalSkill(root->left)
+             + countTotalSkill(root->right);
+}
+
+// ==========================================
 // MENAMPILKAN OFFER GACHA
 // ==========================================
 void printGachaOffers(OfferList offers) {
@@ -369,14 +381,4 @@ void printDaftarSkill(adrSkill root, int &nomor) {
     }
 }
 
-// ==========================================
-// Menghitung Total Skill
-// ==========================================
-int countTotalSkill(adrSkill root) {
-    if (root == nullptr) {
-        return 0;
-    }
 
-    return 1 + countTotalSkill(root->left)
-             + countTotalSkill(root->right);
-}
