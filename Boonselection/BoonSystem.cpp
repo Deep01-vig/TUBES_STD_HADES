@@ -369,3 +369,14 @@ void printDaftarSkill(adrSkill root, int &nomor) {
     }
 }
 
+// ==========================================
+// MENAMPILKAN DAFTAR BOON BERDASARKAN DEWA
+// ==========================================
+int countTotalSkill(adrSkill root) {
+    if (root == nullptr) {
+        return 0;
+    }
+
+    return 1 + countTotalSkill(root->left)
+             + countTotalSkill(root->right);
+}
