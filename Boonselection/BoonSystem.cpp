@@ -163,7 +163,7 @@ void buildDionysusTree(adrSkill &root) {
         "Memulihkan HP jika HP berada di bawah batas tertentu setelah Encounter", 3, false));
 
     insertSkill(root, createNodeSkill(28, "Strong Drink", "Dionysus",
-        "Fountain memulihkan seluruh HP dan memberikan bonus dam age", 3, false));
+        "Fountain memulihkan seluruh HP dan memberikan bonus damage", 3, false));
 }
 
 // ===================================
