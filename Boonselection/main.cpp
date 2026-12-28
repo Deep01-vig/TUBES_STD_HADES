@@ -194,10 +194,6 @@ int main() {
                     cout << "------------------------------------------------------------" << endl;
                     cout << "0. Kembali" << endl;
 
-                    string kembali;
-                    cout << "Pilih: ";
-                    cin >> kembali;
-
                 } else if (pilihDewa == "2") {
                     cout << "\n============================================================" << endl;
                     cout << "                        ARES BOONS                          " << endl;
@@ -209,9 +205,6 @@ int main() {
                     cout << "------------------------------------------------------------" << endl;
                     cout << "0. Kembali" << endl;
 
-                    string kembali;
-                    cout << "Pilih: ";
-                    cin >> kembali;
 
                 } else if (pilihDewa == "3") {
                     cout << "\n============================================================" << endl;
@@ -224,10 +217,6 @@ int main() {
                     cout << "------------------------------------------------------------" << endl;
                     cout << "0. Kembali" << endl;
 
-                    string kembali;
-                    cout << "Pilih: ";
-                    cin >> kembali;
-
                 } else if (pilihDewa == "4") {
                     cout << "\n============================================================" << endl;
                     cout << "                      DIONYSUS BOONS                        " << endl;
@@ -238,10 +227,6 @@ int main() {
 
                     cout << "------------------------------------------------------------" << endl;
                     cout << "0. Kembali" << endl;
-
-                    string kembali;
-                    cout << "Pilih: ";
-                    cin >> kembali;
 
                 } else if (pilihDewa != "0") {
                     cout << "\nPilihan dewa tidak valid!" << endl;
