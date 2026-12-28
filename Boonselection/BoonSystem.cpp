@@ -316,32 +316,40 @@ void clearInventory(ListInventory &L) {
 
 
 
+
 int deleteInventory(ListInventory &L, int nomor) {
     adrInventory p = L.first;
-    adrInventory prev = nullptr;
     int posisi = 1;
-
-    while (p != nullptr && posisi < nomor) {
-        prev = p;
-        p = p->next;
-        posisi++;
-    }
 
     if (p == nullptr) {
         return 0;
     }
 
-    int id = p->info.idSkill;
-
-    if (p == L.first) {
+    if (nomor == 1) {
+        int id = p->info.idSkill;
         L.first = p->next;
-    } else {
-        prev->next = p->next;
+        delete p;
+        return id;
     }
 
-    delete p;
+    while (p->next != nullptr && posisi < nomor - 1) {
+        p = p->next;
+        posisi++;
+    }
+
+    if (p->next == nullptr) {
+        return 0;
+    }
+
+    adrInventory hapus = p->next;
+    int id = hapus->info.idSkill;
+
+    p->next = hapus->next;
+    delete hapus;
+
     return id;
 }
+
 
 // ==========================================
 // MENAMPILKAN OFFER GACHA
